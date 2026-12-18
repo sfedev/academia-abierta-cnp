@@ -1165,6 +1165,44 @@
    "temas": [],
    "tipo": "proxima",
    "vigencia": "2027-01-02"
+  },
+  {
+   "articulos": [
+    "Art. 28",
+    "Art. 30",
+    "Art. 146",
+    "Art. 156",
+    "Disposición final cuarta"
+   ],
+   "articulosPorTema": {
+    "42": [
+     "Art. 28",
+     "Art. 146",
+     "Disposición final cuarta"
+    ]
+   },
+   "detectado": "2026-12-18",
+   "estado": "pendiente",
+   "id": "637ddd0e8f",
+   "modificadora": {
+    "id": "BOE-A-2026-26478",
+    "titulo": "Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas, aprobado por el Real Decreto 137/1993, de 29 de enero.",
+    "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-26478"
+   },
+   "nArticulos": 5,
+   "norma": {
+    "corto": "RD 137/1993",
+    "id": "BOE-A-1993-6202",
+    "titulo": "Real Decreto 137/1993, de 29 de enero, por el que se aprueba el Reglamento de Armas.",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-6202"
+   },
+   "otrosTemas": [],
+   "publicacion": "2026-12-18",
+   "temas": [
+    42
+   ],
+   "tipo": "proxima",
+   "vigencia": "2026-12-19"
   }
  ]
 }
