@@ -1203,6 +1203,71 @@
    ],
    "tipo": "proxima",
    "vigencia": "2026-12-19"
+  },
+  {
+   "articulos": [
+    "Art. 83",
+    "Art. 84",
+    "Art. 88",
+    "Art. 148",
+    "Art. 153",
+    "Art. 171",
+    "Art. 172",
+    "Art. 468",
+    "Art. 620"
+   ],
+   "articulosPorTema": {
+    "16": [
+     "Art. 83",
+     "Art. 84"
+    ],
+    "17": [
+     "Art. 148",
+     "Art. 153",
+     "Art. 171",
+     "Art. 172"
+    ],
+    "20": [
+     "Art. 172"
+    ],
+    "42": [
+     "Art. 88",
+     "Art. 148"
+    ]
+   },
+   "detectado": "2026-12-22",
+   "estado": "pendiente",
+   "id": "38f0493458",
+   "modificadora": {
+    "id": "BOE-A-2004-21760",
+    "titulo": "Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia de Género.",
+    "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2004-21760"
+   },
+   "nArticulos": 9,
+   "norma": {
+    "corto": "LO 10/1995",
+    "id": "BOE-A-1995-25444",
+    "titulo": "Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal.",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444"
+   },
+   "otrosTemas": [
+    11,
+    18,
+    19,
+    21,
+    30,
+    33,
+    34
+   ],
+   "publicacion": "2004-12-29",
+   "temas": [
+    16,
+    17,
+    20,
+    42
+   ],
+   "tipo": "modificada",
+   "vigencia": "2005-06-29"
   }
  ]
 }
