@@ -58,6 +58,18 @@ class WorkflowDePublicacion(unittest.TestCase):
         self.assertIsNotNone(m)
         self.assertRegex(m.group(1), r"needs:\s*construir")
 
+    def test_checkout_usa_la_referencia_actual_para_reintentos(self):
+        checkout = [t for _, t in self.pasos if "actions/checkout@v5" in t]
+        self.assertEqual(len(checkout), 1)
+        self.assertRegex(checkout[0], r"ref:\s*\$\{\{\s*github\.ref\s*\}\}")
+        self.assertRegex(checkout[0], r"fetch-depth:\s*0")
+
+    def test_los_pushes_integran_antes_los_cambios_remotos(self):
+        guardar = [t for nombre, t in self.pasos if nombre == "Guardar las novedades en el repositorio"][0]
+        mantener = [t for nombre, t in self.pasos if nombre == "Mantener activo el programador"][0]
+        for paso in (guardar, mantener):
+            self.assertLess(paso.index("git pull --rebase"), paso.index("git push"))
+
     def test_los_novedades_se_guardan_antes_de_validar(self):
         # Un error de formato en una ficha no debe impedir registrar los cambios legales detectados.
         self.assertLess(orden(self.pasos, r"git add datos/novedades\.json"), orden(self.pasos, r"validar_tema\.py"))

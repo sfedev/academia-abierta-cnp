@@ -36,6 +36,9 @@ jobs:
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
 
       - name: Instalar Python
         uses: actions/setup-python@v6
@@ -58,6 +61,7 @@ jobs:
           git add datos/novedades.json datos/vigilancia
           if ! git diff --cached --quiet; then
             git commit -m "Vigilancia de leyes y convocatoria: novedades detectadas"
+            git pull --rebase
             git push
           fi
 
@@ -88,6 +92,7 @@ jobs:
             git config user.name "vigilante-leyes"
             git config user.email "actions@users.noreply.github.com"
             git commit --allow-empty -m "Mantener activo el programador de la vigilancia"
+            git pull --rebase
             git push
           fi
 
