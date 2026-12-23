@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "vigilante-leyes"
           git config user.email "actions@users.noreply.github.com"
-          git add datos/novedades.json datos/vigilancia
+          git add datos/novedades.json datos/vigilancia web/data/novedades.js
           if ! git diff --cached --quiet; then
             git commit -m "Vigilancia de leyes y convocatoria: novedades detectadas"
             git pull --rebase

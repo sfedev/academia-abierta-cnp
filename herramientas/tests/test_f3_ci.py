@@ -70,6 +70,11 @@ class WorkflowDePublicacion(unittest.TestCase):
         for paso in (guardar, mantener):
             self.assertLess(paso.index("git pull --rebase"), paso.index("git push"))
 
+    def test_archivo_generado_de_novedades_se_guarda_antes_del_rebase(self):
+        guardar = [t for nombre, t in self.pasos if nombre == "Guardar las novedades en el repositorio"][0]
+        self.assertIn("web/data/novedades.js", guardar)
+        self.assertLess(guardar.index("git add"), guardar.index("git pull --rebase"))
+
     def test_los_novedades_se_guardan_antes_de_validar(self):
         # Un error de formato en una ficha no debe impedir registrar los cambios legales detectados.
         self.assertLess(orden(self.pasos, r"git add datos/novedades\.json"), orden(self.pasos, r"validar_tema\.py"))
