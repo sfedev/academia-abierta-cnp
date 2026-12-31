@@ -31,7 +31,8 @@ def orden(pasos, patron):
 
 class WorkflowDePublicacion(unittest.TestCase):
     def setUp(self):
-        self.texto = leer(WORKFLOW)
+        # En Windows, con core.autocrlf, el fichero llega con CRLF y las expresiones buscan "\n".
+        self.texto = leer(WORKFLOW).replace("\r\n", "\n")
         self.pasos = pasos_del_job(self.texto, "construir")
 
     def test_valida_las_fichas_con_el_comando_esperado(self):
