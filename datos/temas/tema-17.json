@@ -2,7 +2,7 @@
   "tema": 17,
   "titulo": "Derecho Penal Especial: delitos contra las personas",
   "bloque": "A",
-  "actualizado": "2026-10-16",
+  "actualizado": "2026-12-31",
   "peso": {
     "nivel": "medio",
     "nota": "Media de 2,6 preguntas por examen, pero baja a 0 en el último (P43). Lo que ha caído: prisión permanente revisable del asesinato, lesiones, torturas, actos preparatorios y delitos contra la libertad."
@@ -12,7 +12,7 @@
       "nombre": "Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal (Libro II, Títulos I a IV, VI, VII y VIII)",
       "boe": "BOE-A-1995-25444",
       "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444",
-      "verificado": "Texto consolidado, última actualización de la consolidación 09/04/2026 (leído el 16/10/2026)"
+      "verificado": "Texto consolidado, última actualización de la consolidación 21/12/2026 (leído el 31/12/2026)"
     },
     {
       "nombre": "Ley Orgánica 10/2022, de 6 de septiembre, de garantía integral de la libertad sexual (reformas del Código Penal)",
@@ -34,7 +34,8 @@
     "LO 3/2021 (eutanasia): el art. 143.4 limita la pena atenuada a quien causa o coopera a la muerte de una persona con padecimiento grave, crónico e imposibilitante o enfermedad grave e incurable, y el art. 143.5 declara exento a quien cumple la ley reguladora de la eutanasia.",
     "LO 11/2022 retoca la imprudencia menos grave en homicidio (art. 142.2) y lesiones (art. 152.2) con vehículo; LO 2/2019 añadió los arts. 142 bis y 152 bis (pena superior en grado en imprudencias de notoria gravedad con varias víctimas).",
     "LO 8/2021 (protección de la infancia frente a la violencia): añade el art. 143 bis (incitación al suicidio de menores) y los arts. 156 quater y 156 quinquies (libertad vigilada e inhabilitación en lesiones contra menores o familiares), y retoca los arts. 140 bis (privación de la patria potestad) y 156 ter.",
-    "LO 14/2022 añade al art. 173.1 el castigo de quien, conociendo el paradero del cadáver de una persona, oculta de modo reiterado esa información a sus familiares. LO 4/2022 introdujo el art. 172 quater (acoso a mujeres que acuden a interrumpir el embarazo y a profesionales sanitarios)."
+    "LO 14/2022 añade al art. 173.1 el castigo de quien, conociendo el paradero del cadáver de una persona, oculta de modo reiterado esa información a sus familiares. LO 4/2022 introdujo el art. 172 quater (acoso a mujeres que acuden a interrumpir el embarazo y a profesionales sanitarios).",
+    "LO 1/2004 (violencia de género, en vigor en lo penal desde 2005), con retoques posteriores: maltrato ocasional (art. 153), amenazas leves (art. 171.4) y coacciones leves (art. 172.2) sobre la mujer pareja o expareja se castigan como delito con penas propias, y las lesiones sobre ella pueden agravarse (art. 148.4.º)."
   ],
   "clave": [
     "**Homicidio**: prisión de **10 a 15 años** (art. 138.1). **Asesinato**: **15 a 25 años** con alevosía; precio, recompensa o promesa; ensañamiento; o para facilitar otro delito o evitar su descubrimiento (art. 139). Más de una circunstancia: **mitad superior**.",
@@ -146,7 +147,7 @@
         "La simple **vigilancia o seguimiento facultativo** no es tratamiento médico (art. 147.1). Los delitos de los arts. 147.2 y 147.3 solo se persiguen mediante **denuncia** de la persona agraviada (art. 147.4).",
         "**Imprudencia grave** (art. 152): en las lesiones del art. 147.1, prisión de 3 a 6 meses o multa de 6 a 18 meses; en las del art. 149, prisión de 1 a 3 años; en las del art. 150, prisión de 6 meses a 2 años. La menos grave se castiga con multa y solo con denuncia.",
         "**Consentimiento** (art. 155): pena inferior en uno o dos grados; no vale el del menor ni el de la persona con discapacidad necesitada de especial protección. Exime en trasplantes legales, esterilizaciones y cirugía transexual por facultativo (art. 156).",
-        "Actos de **maltrato ocasional** sobre pareja o persona vulnerable conviviente se castigan en el art. 153 (prisión de 6 meses a 1 año o trabajos en beneficio de la comunidad, y privación de armas); la **riña tumultuaria** con medios peligrosos, en el art. 154."
+        "**Maltrato ocasional** (art. 153: lesión de menor gravedad, menoscabo psíquico o maltrato sin lesión). Si la ofendida es o ha sido esposa o mujer ligada al autor por análoga relación, o es persona especialmente vulnerable que convive con él: prisión de **6 meses a 1 año** o trabajos en beneficio de la comunidad (art. 153.1). Resto de personas del art. 173.2: prisión de **3 meses a 1 año** o trabajos (art. 153.2). En ambos casos, privación de armas. La **riña tumultuaria** con medios peligrosos va en el art. 154."
       ],
       "tabla": {
         "cabecera": [
@@ -192,7 +193,8 @@
       "titulo": "Delitos contra la libertad (arts. 163 a 172 ter)",
       "puntos": [
         "La provocación, conspiración y proposición se castigan en las detenciones ilegales y secuestros (art. 168), pero **no** en amenazas ni coacciones.",
-        "Las penas van en mitad superior si hay simulación de autoridad o función pública o la víctima es menor, persona con discapacidad necesitada de especial protección o funcionario en ejercicio (art. 165)."
+        "Las penas van en mitad superior si hay simulación de autoridad o función pública o la víctima es menor, persona con discapacidad necesitada de especial protección o funcionario en ejercicio (art. 165).",
+        "**Amenazas y coacciones leves** a la esposa o mujer ligada al autor por análoga relación (o que lo haya sido), o a persona especialmente vulnerable conviviente: prisión de **6 meses a 1 año** o trabajos en beneficio de la comunidad, y privación de armas (arts. 171.4 y 172.2). La amenaza leve **con armas** a las demás personas del art. 173.2: prisión de **3 meses a 1 año** o trabajos (art. 171.5)."
       ],
       "tabla": {
         "cabecera": [
@@ -233,7 +235,7 @@
           ],
           [
             "Acoso (conductas insistentes y reiteradas que alteran la vida cotidiana)",
-            "Prisión de 3 meses a 2 años o multa de 6 a 24 meses; solo con denuncia",
+            "Prisión de 3 meses a 2 años o multa de 6 a 24 meses, con denuncia; si la víctima es del art. 173.2, prisión de 1 a 2 años o trabajos, sin necesidad de denuncia",
             "172 ter"
           ]
         ]
@@ -335,7 +337,7 @@
     "**Tortura o trato degradante**: la tortura exige autoridad o funcionario que abusa de su cargo y un fin (confesión, información, castigo, discriminación); el trato degradante del art. 173.1 puede cometerlo cualquiera.",
     "**Tratamiento médico**: la simple vigilancia o seguimiento facultativo no lo es; sin tratamiento, la lesión es leve (art. 147.2), no el delito del art. 147.1. El maltrato de obra del art. 147.3 es el golpe **sin lesión**.",
     "**Inhabilitación absoluta de funcionarios**: 8 a 12 años en detención ilegal y tortura; 6 a 12 años en delitos sexuales. No intercambiarlas.",
-    "**Perseguibilidad**: lesiones leves, amenazas y coacciones leves, acoso e imprudencia menos grave requieren denuncia de la persona agraviada; en agresión sexual y acoso sexual basta la denuncia del Fiscal si la víctima es menor, y el perdón no extingue.",
+    "**Perseguibilidad**: lesiones leves, amenazas y coacciones leves, acoso e imprudencia menos grave requieren denuncia de la persona agraviada, pero en amenazas, coacciones y acoso **no** se exige si la víctima es de las del art. 173.2 (arts. 171.7, 172.3 y 172 ter.2); en agresión sexual y acoso sexual basta la denuncia del Fiscal si la víctima es menor, y el perdón no extingue.",
     "Ya no existe el «abuso sexual» ni la distinción abuso/agresión: cualquier pregunta con esa terminología responde a la redacción anterior a la LO 10/2022.",
     "**Aborto**: la mujer que aborta fuera de los casos permitidos tiene multa de 6 a 24 meses (art. 145.2); la embarazada no es penada en el aborto imprudente ni en el art. 145 bis.",
     "**Eutanasia**: solo queda exento quien cumple lo establecido en la ley orgánica reguladora; fuera de ella, el art. 143.4 solo rebaja la pena en uno o dos grados."

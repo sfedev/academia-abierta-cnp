@@ -2,7 +2,7 @@
  "tema": 42,
  "titulo": "Armas de fuego y Reglamento de Armas",
  "bloque": "C",
- "actualizado": "2026-10-16",
+ "actualizado": "2026-12-31",
  "peso": {
   "nivel": "medio",
   "nota": "Media de 2,2 preguntas (rango 1-4, confianza media). Salen las categorías, las armas prohibidas y las definiciones del Reglamento de Armas (repetición, semiautomática, piezas esenciales del arma corta, cartuchería)."
@@ -12,7 +12,13 @@
    "nombre": "Real Decreto 137/1993, de 29 de enero, por el que se aprueba el Reglamento de Armas",
    "boe": "BOE-A-1993-6202",
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1993-6202",
-   "verificado": "Texto consolidado, actualización de 17/12/2025 (leído el 16/10/2026)"
+   "verificado": "Texto consolidado, actualización de 18/12/2026 (leído el 31/12/2026)"
+  },
+  {
+   "nombre": "Real Decreto 1099/2026, de 16 de diciembre, por el que se modifica el Reglamento de Armas",
+   "boe": "BOE-A-2026-26478",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-26478",
+   "verificado": "Texto original publicado el 18/12/2026 (leído el 31/12/2026)"
   },
   {
    "nombre": "Real Decreto 726/2020, de 4 de agosto, por el que se modifica el Reglamento de Armas",
@@ -52,7 +58,8 @@
   "El **RD 726/2020** (en vigor desde el 5/11/2020) reformó el Reglamento: las «piezas fundamentales» pasan a ser **componentes esenciales**; nacen la **8.ª categoría** (armas acústicas y de salvas) y la **9.ª** (inutilizadas); las licencias B y F pasan de 3 a **5 años**; todas las armas con guía pasan revista cada **5 años**; el visado de licencias se exige a los mayores de **67 años**, a los 3 años de su expedición. El material anterior a esa fecha da datos desfasados.",
   "Desde 2020 las licencias C, D y E las concede el **Jefe de la Comandancia de la Guardia Civil** de la provincia (antes, el Director General o los Gobernadores civiles); B y F siguen en la Dirección General de la Guardia Civil.",
   "El art. 9 (Registro Nacional de Armas) fue anulado en su apartado 1 por el Tribunal Supremo (sentencia de 4/4/2022) y se reformuló por el RD 653/2023. No afecta al contenido que suele preguntarse.",
-  "Los arts. 155 a 157 del Reglamento siguen publicados con las cuantías de la LO 1/1992, derogada por la LO 4/2015. Las infracciones sobre armas se tipifican hoy en la LO 4/2015 (arts. 35.2, 36.10, 36.12 y 37.8), con las multas de su art. 39."
+  "Los arts. 155 a 157 del Reglamento siguen publicados con las cuantías de la LO 1/1992, derogada por la LO 4/2015. Las infracciones sobre armas se tipifican hoy en la LO 4/2015 (arts. 35.2, 36.10, 36.12 y 37.8), con las multas de su art. 39.",
+  "El **RD 1099/2026** (en vigor desde el 19/12/2026) cambió los arts. 28.10, 30, 146 y 156.j): las armas de colección y las Flobert que no puedan hacer fuego dejan de estar exentas de marcado como tales (la exención queda para las antiguas de la 6.ª.2 y las históricas); las de las categorías 6.ª y 7.ª.4 que ya se poseían legalmente tienen **un año** desde esa fecha para marcarse y punzonarse; el art. 146 añade las sanciones de la LO 4/2015 y la señalización con carteles, y el art. 156.j) incluye contravenir las prohibiciones del art. 146."
  ],
  "clave": [
   "Arma **corta**: cañón de hasta **30 cm** o longitud total de hasta **60 cm** (art. 2.13); larga es la que no es corta.",
@@ -253,9 +260,10 @@
    "puntos": [
     "Prohibido portar, exhibir y usar fuera del domicilio, del lugar de trabajo o de las actividades deportivas cualquier arma de fuego corta y las armas blancas (art. 146.1). Por vías públicas urbanas solo **desmontadas o dentro de cajas o fundas**, en el trayecto entre el lugar de guarda y el de uso autorizado (art. 149.1).",
     "Prohibido portarlas o usarlas sin necesidad, de modo negligente o temerario, con cascos o auriculares conectados a aparatos de sonido o bajo los efectos de alcohol o drogas (art. 147.2).",
+    "Se estima ilícito en general llevar o usar **cualquier clase de armas** en establecimientos públicos y lugares de reunión, concentración, recreo o esparcimiento, y en todo caso por quienes hayan sido condenados por delito contra las personas o la propiedad o por uso indebido de armas, o sancionados por infracción en materia de armas (LO 4/2015 o Reglamento) (art. 146.2). Las autoridades competentes **pueden** señalizar estas prohibiciones y sus sanciones con carteles normalizados (art. 146.3).",
     "Los agentes pueden comprobar el porte y **ocupar temporalmente** las armas, incluso con licencia (art. 148.2; art. 18 LO 4/2015). Portar armas prohibidas o usarlas de modo negligente o temerario es infracción grave (art. 36.10 LO 4/2015).",
     "Quien **decomise o intervenga** armas de fuego o componentes esenciales da cuenta a la Guardia Civil y las deposita en su **Intervención de Armas y Explosivos**; las de guerra, las de 1.ª categoría o un gran número, en locales de Defensa (art. 166).",
-    "**Marcado** (art. 28): claro, permanente y único, con punzonado de un banco oficial de pruebas. La numeración de fábrica: número de fábrica, código de dos cifras del tipo de arma, número de serie correlativo (reinicia cada año) y dos últimas cifras del año. Las armas de dotación del CNP llevan **C.N.P.** y numeración correlativa. Los datos constan en el **Registro Nacional de Armas** (art. 9).",
+    "**Marcado** (art. 28): claro, permanente y único, con punzonado de un banco oficial de pruebas. Solo se exceptúan del **marcado** las armas de fuego **antiguas de la categoría 6.ª.2** y las **declaradas históricas** (art. 28.10); del **punzonado**, las **antiguas, históricas y artísticas**, que para usarse necesitan cumplir el art. 107.c), con certificado de un banco oficial de pruebas (art. 30.2). La numeración de fábrica: número de fábrica, código de dos cifras del tipo de arma, número de serie correlativo (reinicia cada año) y dos últimas cifras del año. Las armas de dotación del CNP llevan **C.N.P.** y numeración correlativa. Los datos constan en el **Registro Nacional de Armas** (art. 9).",
     "La intervención de armas corresponde al Ministerio del Interior a través de la **DG de la Guardia Civil**; la DG de la Policía interviene en la tenencia y el uso (art. 7.a)."
    ],
    "ampliado": true
@@ -318,7 +326,8 @@
   "Escala Básica = **1** arma corta además de la de dotación; **3** en las Escalas Superior, Ejecutiva y Subinspección.",
   "Quién concede: licencias B y F, **DG de la Guardia Civil**; C, D y E, **Jefe de la Comandancia**; tarjetas de la 4.ª, **Alcalde**; guía de pertenencia del CNP, **DG de la Policía**.",
   "Aire comprimido: **más de 24,2 J** es 3.ª (licencia E); por debajo, 4.ª (tarjeta). Flobert: máximo **100 J**.",
-  "Las armas de dotación de las FFAA y las FCS quedan fuera del Reglamento (art. 1.4), aunque la Guardia Civil custodie las armas intervenidas."
+  "Las armas de dotación de las FFAA y las FCS quedan fuera del Reglamento (art. 1.4), aunque la Guardia Civil custodie las armas intervenidas.",
+  "Marcado no es punzonado: desde el 19/12/2026 las armas **artísticas** siguen exentas de punzones (art. 30.2), pero no figuran en la exención de marcado del art. 28.10 (solo antiguas de la 6.ª.2 e históricas)."
  ],
  "caido": [
   {

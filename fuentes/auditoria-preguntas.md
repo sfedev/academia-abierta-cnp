@@ -1,6 +1,6 @@
 # Auditoría automática del banco de preguntas
 
-Generada el 2026-11-15 por `herramientas/auditar_preguntas.py` con 116 de 116 normas del BOE en caché.
+Generada el 2026-12-31 por `herramientas/auditar_preguntas.py` con 117 de 117 normas del BOE en caché.
 
 | Estado | Preguntas | % |
 |---|---|---|
