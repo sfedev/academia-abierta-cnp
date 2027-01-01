@@ -569,7 +569,7 @@
   V.progreso = function () {
     var root = h("div");
     var g = store.statsGlobal();
-    root.appendChild(h("div", { class: "eyebrow" }, "Se guarda en este navegador"));
+    root.appendChild(h("div", { class: "eyebrow" }, (AA.cuentas.activo() ? "Usuario " + AA.cuentas.activo().nombre + " · se" : "Se") + " guarda en este navegador"));
     root.appendChild(h("h1", { class: "page-title" }, "Tu progreso"));
 
     root.appendChild(h("section", { class: "section" }, h("div", { class: "kv" },
@@ -643,7 +643,7 @@
       zonaReset.textContent = "";
       if (!confirmando) zonaReset.appendChild(h("button", { class: "btn btn--sm btn--danger", onclick: function () { pintarReset(true); } }, "Borrar todo el progreso"));
       else {
-        zonaReset.appendChild(h("span", {}, "¿Seguro? Se borra todo lo guardado en este navegador."));
+        zonaReset.appendChild(h("span", {}, "¿Seguro? Se borra todo tu progreso en este navegador."));
         zonaReset.appendChild(h("button", { class: "btn btn--sm btn--danger", onclick: function () { store.reiniciar(); AA.go("panel"); AA.toast("Progreso borrado"); } }, "Sí, borrar"));
         zonaReset.appendChild(h("button", { class: "btn btn--sm", onclick: function () { pintarReset(false); } }, "Cancelar"));
       }
@@ -651,7 +651,7 @@
     pintarReset(false);
     root.appendChild(h("section", { class: "section card" },
       h("h2", { class: "sec-title" }, "Copia de seguridad"),
-      h("p", { class: "muted", style: "margin-bottom:10px;font-size:.92rem" }, "Tu progreso vive solo en este navegador. Copia este texto para llevarlo a otro dispositivo o guardarlo, y pégalo aquí para restaurarlo."),
+      h("p", { class: "muted", style: "margin-bottom:10px;font-size:.92rem" }, "Tu progreso vive solo en este navegador. Copia este texto para guardarlo o llevarlo a otro dispositivo (crea allí tu usuario y pégalo en esta misma página). Al restaurar, sustituye al progreso que tengas aquí."),
       ta,
       h("div", { class: "row", style: "margin-top:10px" },
         h("button", { class: "btn btn--sm", onclick: function () { ta.value = store.exportar(); ta.select(); AA.copy(ta.value, "Copia copiada al portapapeles"); } }, "Copiar"),

@@ -42,6 +42,7 @@ Orden de los scripts (cada uno depende de los anteriores):
 | `data/datos.js`, `data/fisicas.js`, `data/novedades.js` | Globales de datos: `AA_META`, `AA_TEMAS`, `AA_FISICAS`, `AA_NOVEDADES`. |
 | `js/util.js` | `AA.h`, `AA.append`, `AA.html`, `AA.esc`, `AA.rich`, `AA.plain`, `AA.norm`, `AA.hash`, `AA.shuffle`, fechas, `AA.notaTest`, `AA.toast`, `AA.copy`. |
 | `js/marcas.js` | `AA.fisicas`: puntos con los baremos del Anexo II, marca que falta para el siguiente punto, validación de marcas, evolución y nota con las últimas marcas. Sin DOM; va antes de `store.js`, que lo usa para validar. |
+| `js/cuentas.js` | `AA.cuentas`: usuarios de este navegador (alta, contraseña PBKDF2, código de recuperación, sesión) y `clave(base)`, la clave de `localStorage` del usuario activo. Sin DOM; va antes de `store.js`. |
 | `js/store.js` | `AA.meta`, `AA.temas`, `AA.listaTemas`, `AA.preguntas`, `AA.tarjetas`, índices `AA.preguntasPorTema`/`AA.tarjetasPorTema`, novedades, `AA.guia`, `AA.repaso`, `AA.CONSOLIDA` y `AA.store` (todo el progreso, también el registro diario, logros y récords). |
 | `js/motivacion.js` | `AA.motiv`: racha con días de descanso, mapa de constancia, dominio y niveles por tema, «temario bajo control», logros, desafío diario y rentabilidad de las dudas. Solo lee el estado con `AA.store`; sin DOM. |
 | `js/vistas.js` | `AA.vistas` (alias `V`): `panel`, `temario`, `tema`, `novedades`, `noEncontrado`. |
@@ -49,6 +50,7 @@ Orden de los scripts (cada uno depende de los anteriores):
 | `js/oficiales.js` | `AA.oficiales` y `V.oficiales`: exámenes oficiales importados y calibración. |
 | `js/psicotecnicos.js` | `AA.psico` y `V.psicotecnicos`: ejercicios generados al momento. |
 | `js/paginas.js` | `V.proceso`, `V.fisicas` (calculadora y registro de marcas), `V.entrevista` (guía y lista de preparación), `V.progreso` (rachas y logros, mapa de constancia, copia de seguridad). |
+| `js/acceso.js` | `AA.acceso` (selector de usuario, alta, primer acceso, recuperación), `AA.avatar` y la vista `cuenta` («Mi cuenta»). |
 | `js/app.js` | Arranque: cabecera, navegación, router por hash, buscador global, tema claro/oscuro, insignia de novedades. |
 
 Todos los ficheros de `js/` son IIFE con sintaxis ES5 que cuelgan de `window.AA`; no hay módulos ni bundler.
@@ -56,7 +58,7 @@ Todos los ficheros de `js/` son IIFE con sintaxis ES5 que cuelgan de `window.AA`
 ## 3. Router y vistas
 
 - Rutas por hash: `#panel`, `#temario`, `#tema-NN`, `#novedades`, `#test`, `#tarjetas`, `#oficiales`,
-  `#psicotecnicos`, `#fisicas`, `#entrevista`, `#proceso`, `#progreso`. Una ruta desconocida lleva al Panel.
+  `#psicotecnicos`, `#fisicas`, `#entrevista`, `#proceso`, `#progreso`, `#cuenta`. Una ruta desconocida lleva al Panel.
 - `route()` en `app.js` llama a la función de la vista, que **devuelve un nodo nuevo**, vacía el contenedor
   `#vista` y lo inserta. Cada cambio de ruta repinta la vista entera; no hay DOM virtual ni diff.
 - Un `try/catch` alrededor de la vista muestra un aviso si algo falla, en lugar de dejar la página en blanco.
@@ -87,13 +89,27 @@ Reglas de `AA.h(tag, attrs, …hijos)` (`web/js/util.js`):
 
 ## 5. Persistencia en `localStorage`
 
-No hay cookies ni `sessionStorage`. Tres claves:
+No hay cookies. `sessionStorage` solo guarda la sesión cuando no se pide mantenerla. Claves:
 
 | Clave | Fichero | Contenido |
 |---|---|---|
-| `academia-abierta-policia-v1` | `store.js` | Todo el progreso (objeto de abajo). |
+| `academia-abierta-usuarios-v1` | `cuentas.js` | `{v: 1, usuarios: [{id, nombre, color, creado, ultimo, inicial?, heredado?, clave: {sal, it, r}, codigo: {sal, it, r}}]}`. |
+| `academia-abierta-sesion-v1` | `cuentas.js` | `{id}` del usuario con la sesión iniciada. |
+| `academia-abierta-policia-v1[:id]` | `store.js` | Todo el progreso de un usuario (objeto de abajo). |
 | `academia-abierta-theme` | `app.js` | `"light"` o `"dark"` si se fuerza el tema; sin clave, se sigue al sistema. |
-| `academia-abierta-oficiales-v1` | `oficiales.js` | Exámenes oficiales importados por el usuario desde un `.json`. |
+| `academia-abierta-oficiales-v1[:id]` | `oficiales.js` | Exámenes oficiales importados por el usuario desde un `.json`. |
+
+Usuarios locales (`cuentas.js`, pantallas en `acceso.js`):
+
+- `AA.cuentas.clave(base)` devuelve `base + ":" + id`, o `base` a secas para el usuario con `heredado` (el que reclamó el
+  progreso anterior a los usuarios, que así no se copia ni se mueve). Devuelve `null` si nadie ha entrado: `store.js`
+  trabaja entonces con un estado vacío y no guarda.
+- Arranque: si no hay sesión, `app.js` monta `AA.acceso`; al entrar, `AA.store.abrir()` carga el progreso y se monta la
+  aplicación. Al salir se recarga la página para no dejar en memoria nada del usuario anterior.
+- `inicial: true` = todavía con la contraseña inicial (`AA.cuentas.CLAVE_INICIAL`, pública); no se puede abrir sesión
+  sin cambiarla. Las comprobaciones de contraseña devuelven promesas.
+- Sin `localStorage` o sin Web Crypto, `disponibles()` es `false` y todo funciona con la clave original y sin usuarios.
+- Los usuarios no se sincronizan entre dispositivos: haría falta un servidor.
 
 Forma del progreso (`fresh()` en `store.js`):
 
@@ -153,7 +169,7 @@ Algunos visores sirven los `.js` sin `charset` y el navegador los decodifica com
 
 - `herramientas/ejecutar_tests.py` carga cada `herramientas/tests/test_*.py` (`unittest`) y, con Node.js, las pruebas
   `herramientas/tests/js/*.test.js`.
-- Las de JavaScript cargan `util.js`, `store.js`, `test.js`, `vistas.js` y otros ficheros de la web en un contexto `vm` de Node
+- Las de JavaScript cargan `util.js`, `cuentas.js`, `store.js`, `test.js`, `vistas.js` y otros ficheros de la web en un contexto `vm` de Node
   (`herramientas/tests/js/_sandbox.js`) con reloj, azar y `localStorage` simulados y **sin DOM**
   (`document.createElement` lanza un error). Por eso la lógica va separada de las vistas y expuesta en
   `AA.test.interno`, `AA.psico.interno`, `AA.store`, `AA.guia`, `AA.motiv`…

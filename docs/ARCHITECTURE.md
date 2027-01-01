@@ -1,8 +1,8 @@
 # Arquitectura
 
-Academia Abierta es una web **estática**: no hay servidor de aplicación, base de datos ni cuentas. El contenido vive
+Academia Abierta es una web **estática**: no hay servidor de aplicación ni base de datos. El contenido vive
 en ficheros JSON del repositorio, unos scripts de Python lo convierten en JavaScript y GitHub Pages sirve el
-resultado. El progreso de cada opositor se queda en su navegador.
+resultado. Los usuarios y el progreso de cada uno se quedan en su navegador.
 
 Detalle técnico para agentes de IA en [`llms/architecture.md`](../llms/architecture.md),
 [`llms/data_schema.md`](../llms/data_schema.md) y [`llms/boevigilance.md`](../llms/boevigilance.md).
@@ -25,8 +25,8 @@ Detalle técnico para agentes de IA en [`llms/architecture.md`](../llms/architec
                 ▼
 ┌──────────────── WEB (web/, UTF-8) ───────────────────────────────────────────────────┐
 │ data/datos.js  data/novedades.js  data/fisicas.js                                    │
-│ js/util.js → marcas.js → store.js → motivacion.js → vistas.js → test.js              │
-│            → oficiales.js → psicotecnicos.js → paginas.js → app.js                   │
+│ js/util.js → marcas.js → cuentas.js → store.js → motivacion.js → vistas.js → test.js │
+│            → oficiales.js → psicotecnicos.js → paginas.js → acceso.js → app.js       │
 │ css/app.css + css/fuentes/*.woff2                                                    │
 └───────────────┬──────────────────────────────────────────────────────────────────────┘
                 │ empaquetar.py (todo a ASCII, sin recursos externos)
@@ -35,7 +35,7 @@ Detalle técnico para agentes de IA en [`llms/architecture.md`](../llms/architec
                                                                        │
                                                                        ▼
                                                     Navegador del opositor
-                                                    └─ localStorage (progreso)
+                                                    └─ localStorage (usuarios y progreso)
 ```
 
 ## 2. Ciclo diario en GitHub Actions
@@ -70,6 +70,7 @@ index.html (fragmento) ── carga en orden ──┐
  window.AA ────────────────────────────────┤
    util.js        AA.h() (montaje del DOM), AA.rich() (**negrita** segura), fechas, nota oficial
    marcas.js      baremos físicos: puntos, marca para el siguiente punto, evolución (sin DOM)
+   cuentas.js     usuarios de este navegador: contraseña, sesión y clave de localStorage de cada uno (sin DOM)
    store.js       temario, bancos de preguntas y tarjetas, progreso en localStorage, Leitner, guía,
                   registro diario, consolidación (caduca a los 60 días), logros y récords guardados
    motivacion.js  racha, dominio y niveles por tema, logros, desafío diario, rentabilidad de las dudas
@@ -78,6 +79,7 @@ index.html (fragmento) ── carga en orden ──┐
    oficiales.js   exámenes oficiales importados y calibración
    psicotecnicos.js  ejercicios generados al momento
    paginas.js     Proceso, Pruebas físicas (registro de marcas), Entrevista, Progreso (constancia, logros, copia de seguridad)
+   acceso.js      selector de usuario, alta, contraseña y «Mi cuenta»
    app.js         router por hash (#panel, #tema-14…), navegación, buscador, claro/oscuro
                                            │
  hashchange ──► route() ──► vista() devuelve un nodo ──► sustituye #vista
@@ -102,7 +104,9 @@ para poder editarse cómodamente.
 |---|---|
 | Web estática + JSON + GitHub Pages | Coste cero, sin mantenimiento de servidores, funciona sin conexión una vez cargada. |
 | Sin dependencias (ni en la web ni en Python) | Nada que actualizar ni que pueda romperse o filtrar datos; cualquiera puede ejecutar los scripts con Python 3. |
-| Progreso solo en `localStorage` | Privacidad: no hay cuentas ni datos personales en ningún servidor. Copia de seguridad en texto para cambiar de navegador. |
+| Progreso solo en `localStorage` | Privacidad: no hay datos personales en ningún servidor. Copia de seguridad en texto para cambiar de navegador. |
+| Usuarios locales con contraseña | Compartir un navegador sin mezclar el progreso. No sustituyen a un servidor: ni sincronizan dispositivos ni cifran los datos. |
+| Quien hereda el progreso anterior conserva su clave | No se copia ni se mueve nada: no hay migración que pueda fallar a medias. |
 | Ids estables en preguntas y tarjetas | Corregir erratas sin borrar el progreso guardado. |
 | Vigilancia por artículo citado | Avisar solo en las fichas que pueden haber quedado desfasadas; ante la duda, avisar. |
 | Validación en la CI antes de publicar | Un error de formato en una ficha no llega a la web. |

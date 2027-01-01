@@ -84,12 +84,12 @@
       h(
         "section",
         {},
-        h("div", { class: "eyebrow" }, "Policía Nacional · Escala Básica · Convocatoria 2026"),
+        h("div", { class: "eyebrow" }, (AA.cuentas.activo() ? "Hola, " + AA.cuentas.activo().nombre + " · " : "") + "Policía Nacional · Escala Básica · Convocatoria 2026"),
         h("h1", { class: "page-title" }, "Estudia el temario del BOE con lo que ya ha caído en examen"),
         h(
           "p",
           { class: "lead" },
-          "Resúmenes de los 45 temas escritos desde el texto vigente del BOE, ordenados por lo que más se pregunta, con tests y tarjetas de repaso. Gratis y sin registro; tu progreso se guarda en este navegador."
+          "Resúmenes de los 45 temas escritos desde el texto vigente del BOE, ordenados por lo que más se pregunta, con tests y tarjetas de repaso. Gratis; tu progreso se guarda en este navegador."
         )
       )
     );

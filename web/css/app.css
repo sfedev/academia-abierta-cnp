@@ -813,6 +813,56 @@ details.clave-rapida ul { margin: 10px 0 0; padding: 0 14px 0 32px; display: gri
   .sbox { max-height: calc(100% - 8px); }
 }
 
+/* ================= Usuarios: selector, contrasena y «Mi cuenta» (web/js/acceso.js) ================= */
+.avatar {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%;
+  font-size: 1.1rem; font-weight: 700; line-height: 1; color: var(--on-solid); background: var(--a);
+}
+.avatar--b { background: var(--b); }
+.avatar--c { background: var(--c); }
+.avatar--accent { background: var(--accent); color: var(--accent-ink); }
+.avatar--grande { width: 60px; height: 60px; font-size: 1.5rem; }
+.iconbtn--usuario { text-decoration: none; }
+.iconbtn--usuario .avatar { width: 30px; height: 30px; font-size: 0.92rem; }
+.iconbtn--usuario[aria-current="page"] { border-color: var(--accent); background: var(--accent-soft); }
+
+.acceso {
+  display: flex; flex-direction: column; justify-content: center; gap: 18px; min-height: 100vh; width: 100%; max-width: 480px; margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.acceso-marca { display: flex; align-items: center; gap: 12px; }
+.acceso-caja { display: flex; flex-direction: column; gap: 18px; padding: 24px; }
+.acceso-caja .page-title { margin: 0; font-size: 1.6rem; }
+.acceso-caja .page-title:focus { outline: none; } /* recibe el foco al cambiar de pantalla, no es un control */
+.acceso-caja .lead { margin: 0; }
+.acceso-pie { font-size: 0.85rem; }
+.usuarios { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.usuario {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 14px; text-align: left;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+  transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
+}
+.usuario:hover { border-color: var(--accent); background: var(--accent-soft); }
+.usuario:active { transform: scale(0.99); }
+.usuario-txt { display: grid; min-width: 0; }
+.usuario-txt strong { overflow-wrap: anywhere; }
+.usuario-txt small { color: var(--muted); }
+.campo { display: grid; gap: 6px; }
+.campo label { font-weight: 600; }
+.campo-fila { display: flex; gap: 8px; }
+.campo-fila .field { flex: 1 1 auto; min-width: 0; }
+.campo-fila .btn { flex: none; min-width: 96px; padding-inline: 12px; }
+.acceso-check { display: flex; align-items: flex-start; gap: 10px; padding-block: 10px; cursor: pointer; }
+.acceso-check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+.acceso-check small { display: block; margin-top: 4px; color: var(--ink-2); }
+.acceso-previo { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.form-error { color: var(--ko); font-weight: 600; }
+.codigo-caja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.codigo { font-size: 1.4rem; font-weight: 500; letter-spacing: 0.06em; }
+.cuenta-cab { display: flex; align-items: center; gap: 16px; }
+.cuenta-cab .page-title { margin-top: 2px; }
+.cuenta-form form { max-width: 440px; }
+
 /* ================= Dispositivos tactiles y preferencias ================= */
 @media (hover: none) {
   .tema-row:hover, button.flash-card:hover { box-shadow: var(--shadow-sm); }

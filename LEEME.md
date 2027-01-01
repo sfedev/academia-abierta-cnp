@@ -27,6 +27,7 @@ Anexo I de la Resolución de 7 de julio de 2026 (BOE-A-2026-15055).
 - Racha de estudio con días de descanso semanales, mapa de constancia de 12 semanas, nivel de dominio por tema
   (una pregunta consolidada caduca a los 60 días sin repasarla), «temario bajo control» ponderado por lo que cae en
   examen y logros por calidad. Rachas y logros se pueden ocultar en Progreso.
+- Usuarios en el mismo navegador: selector al entrar, contraseña y progreso propio para cada uno.
 - Progreso guardado en el navegador, con copia de seguridad en texto.
 
 ## Estructura
@@ -158,6 +159,25 @@ profesional.
 con los seis, grabación, documentos que se entregan ese día, como el certificado de idioma) desde la sección
 `entrevista` de `datos/proceso.json`, y añade una lista para ordenar la propia trayectoria con notas que se guardan
 en el progreso (`entrev`).
+
+## Usuarios y contraseñas
+
+Al abrir la web aparece un selector de usuario. Cada persona crea el suyo con un nombre, entra la primera vez con la
+contraseña inicial `academia` (la propia pantalla la muestra) y tiene que cambiarla antes de continuar. Entonces
+recibe un **código de recuperación**, la única forma de volver a entrar si olvida la contraseña. El botón con su
+inicial, arriba a la derecha, abre **Mi cuenta**: cerrar sesión o cambiar de usuario, nombre, contraseña y eliminar el
+usuario.
+
+- **Cada usuario tiene lo suyo**: tests, tarjetas, guía, racha, marcas, notas y exámenes oficiales importados.
+- **Progreso anterior a los usuarios**: se conserva y se ofrece al crear un usuario («El progreso guardado en este
+  navegador es mío»). Mientras nadie lo reclame, sigue ahí.
+- **Todo es local**: los usuarios existen solo en el navegador donde se crean. En otro dispositivo hay que crear el
+  usuario y restaurar la copia de seguridad (pestaña Progreso). No hay sincronización, porque no hay servidor.
+- **No es una medida de seguridad**: evita mezclar el progreso entre quienes comparten navegador, pero no lo cifra.
+- Si el navegador no permite guardar datos o no ofrece Web Crypto (por ejemplo, `http://` en una red local), la web
+  funciona sin usuarios, con un único progreso.
+
+La lógica está en `web/js/cuentas.js` (sin DOM) y las pantallas en `web/js/acceso.js`.
 
 ## Publicar (y por qué existe `dist/`)
 

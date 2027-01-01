@@ -1,7 +1,7 @@
 /* Datos del temario y progreso del opositor (localStorage). */
 (function () {
   var AA = window.AA;
-  var KEY = "academia-abierta-policia-v1";
+  var KEY_BASE = "academia-abierta-policia-v1"; // cada usuario tiene la suya: ver AA.cuentas.clave
   var DIA = 24 * 3600 * 1000;
   var INTERVALOS = [0, 1, 3, 7, 16, 35]; // días por caja de Leitner (1..5)
 
@@ -139,8 +139,10 @@
   var MARCAS_MAX = 400;
   var NOTA_MAX = 2000; // caracteres de cada nota de la entrevista
   var sembrar = false; // copia guardada antes del registro diario: se reconstruye al cargar
-  var S = load();
+  var KEY = null; // null: nadie ha entrado todavía y no se guarda nada
+  var S;
   function load() {
+    if (!KEY) return fresh();
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) {
@@ -157,6 +159,7 @@
   }
   var persistOk = true;
   function save() {
+    if (!KEY) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(S));
       persistOk = true;
@@ -164,15 +167,22 @@
       persistOk = false;
     }
   }
-  if (S.ids !== IDS_V) {
-    migrarIds(S);
-    save();
+  /* Carga el progreso del usuario activo. Se llama al cargar la página y al entrar desde el selector de usuario. */
+  function abrir() {
+    KEY = AA.cuentas.clave(KEY_BASE);
+    sembrar = false;
+    S = load();
+    if (S.ids !== IDS_V) {
+      migrarIds(S);
+      save();
+    }
+    if (sembrar) {
+      sembrarDias(S);
+      save();
+    }
+    podarDias(S);
   }
-  if (sembrar) {
-    sembrarDias(S);
-    save();
-  }
-  podarDias(S);
+  abrir();
 
   /* ---------- Dominio: preguntas y tarjetas consolidadas ----------
      Una pregunta está consolidada con 2 aciertos o más y el último intento acertado (acertar dos veces por azar con
@@ -364,6 +374,7 @@
   };
 
   AA.store = {
+    abrir: abrir,
     /* Preferencias sueltas (p. ej. «a2»: ya tiene el certificado de idioma). Con un valor, lo guarda. */
     ajuste: function (k, v) {
       S.aj = S.aj || {};

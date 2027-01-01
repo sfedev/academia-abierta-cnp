@@ -1,8 +1,8 @@
 # Privacidad
 
-Última revisión: 17 de octubre de 2026.
+Última revisión: 31 de diciembre de 2026.
 
-Academia Abierta no tiene cuentas, ni servidor propio, ni base de datos. **No recoge, no envía y no ve ningún dato
+Academia Abierta no tiene servidor propio ni base de datos. **No recoge, no envía y no ve ningún dato
 de las personas que la usan.** Esta página explica por qué, y qué se guarda en tu navegador.
 
 ## Resumen
@@ -11,23 +11,27 @@ de las personas que la usan.** Esta página explica por qué, y qué se guarda e
 |---|---|
 | Cookies | **Ninguna.** El código no usa `document.cookie`. |
 | Peticiones a terceros | **Ninguna.** Ni analítica, ni publicidad, ni CDN, ni fuentes de Google: todo se sirve desde el mismo sitio que la web. |
-| Datos personales en un servidor | **Ninguno.** No hay registro ni formularios que envíen nada. |
+| Datos personales en un servidor | **Ninguno.** Los usuarios se crean en tu navegador y ningún formulario envía nada. |
 | Dónde está tu progreso | Solo en el `localStorage` de tu navegador, en tu dispositivo. |
 
 ## Qué se guarda en tu navegador
 
-La web usa el almacenamiento local del navegador (`localStorage`) con tres claves:
+La web usa el almacenamiento local del navegador (`localStorage`) con estas claves:
 
 | Clave | Contenido |
 |---|---|
-| `academia-abierta-policia-v1` | Tu progreso: temas leídos, respuestas a cada pregunta (intentos, aciertos, último resultado y, si lo marcas, el motivo del fallo), estado de las tarjetas de repaso, historial de simulacros, entrenamiento de velocidad y psicotécnicos, días hechos de la guía de estudio, actividad de cada día de los últimos 400 días (para la racha, el mapa de constancia y el desafío diario), logros y récords, tus marcas de las pruebas físicas, tus notas para preparar la entrevista, novedades legales ya vistas y ajustes (como el Modo Repaso Intensivo o los días de descanso de la racha). |
+| `academia-abierta-usuarios-v1` | Los usuarios de este navegador: nombre, color, fechas de alta y de último acceso, y un resumen (PBKDF2-SHA-256 con sal) de la contraseña y del código de recuperación, que no se guardan tal cual. |
+| `academia-abierta-sesion-v1` | Qué usuario tiene la sesión iniciada, si pides mantenerla. Si no, se guarda en `sessionStorage` y se borra al cerrar la pestaña. |
+| `academia-abierta-policia-v1` (o esa clave con `:id`, según el usuario) | Tu progreso: temas leídos, respuestas a cada pregunta (intentos, aciertos, último resultado y, si lo marcas, el motivo del fallo), estado de las tarjetas de repaso, historial de simulacros, entrenamiento de velocidad y psicotécnicos, días hechos de la guía de estudio, actividad de cada día de los últimos 400 días (para la racha, el mapa de constancia y el desafío diario), logros y récords, tus marcas de las pruebas físicas, tus notas para preparar la entrevista, novedades legales ya vistas y ajustes (como el Modo Repaso Intensivo o los días de descanso de la racha). |
 | `academia-abierta-theme` | Si has forzado el tema claro u oscuro. |
-| `academia-abierta-oficiales-v1` | Los exámenes oficiales que tú hayas importado desde un fichero. |
+| `academia-abierta-oficiales-v1` (o esa clave con `:id`, según el usuario) | Los exámenes oficiales que tú hayas importado desde un fichero. |
 
+- La contraseña separa el progreso de quienes comparten un navegador, pero **no lo cifra**: alguien con acceso al
+  dispositivo y conocimientos técnicos podría leerlo. No uses una contraseña que ya tengas en otro sitio.
 - Estos datos **no salen de tu dispositivo**: la web no tiene ningún código que los envíe a ninguna parte.
 - No se sincronizan entre navegadores ni dispositivos. Para llevarte el progreso, usa **Progreso → Copia de
   seguridad**: genera un texto que tú copias y pegas en el otro navegador («Restaurar desde el texto»). Ese texto solo lo manejas tú.
-- Para borrarlos: **Progreso → Borrar todo el progreso**, o borra los datos del sitio desde la configuración del navegador. En
+- Para borrarlos: **Progreso → Borrar todo el progreso**, **Mi cuenta → Eliminar mi usuario y su progreso**, o borra los datos del sitio desde la configuración del navegador. En
   modo privado o de incógnito el navegador los descarta al cerrar la ventana.
 - Si el navegador no permite guardar (almacenamiento bloqueado o lleno), la web sigue funcionando y la pestaña
   Progreso avisa de que no se guarda.

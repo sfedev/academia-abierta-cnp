@@ -8,7 +8,8 @@ Procedimientos paso a paso en [`.claude/skills/`](.claude/skills/).
 
 Web estática y gratuita para preparar la oposición de Policía Nacional (Escala Básica): 45 fichas de tema en JSON,
 banco de preguntas tipo test y tarjetas, simulacros con la fórmula oficial y un vigilante diario del BOE. No hay
-backend ni cuentas: el progreso vive en el `localStorage` del navegador. Código, datos y documentación están en
+backend ni cuentas en un servidor: el progreso vive en el `localStorage` del navegador, separado por usuarios locales
+(`web/js/cuentas.js`). Código, datos y documentación están en
 español. Es material de estudio no oficial: **un dato legal mal escrito se estudia como cierto**, así que la
 exactitud del contenido va por delante de todo lo demás.
 
@@ -55,7 +56,10 @@ Detalle en [`llms/architecture.md`](llms/architecture.md) y [`llms/boevigilance.
   `**negrita**`); no metas datos en `innerHTML` ni en `attrs.html` sin `AA.esc`/`AA.rich`.
 - El estado del usuario solo se toca desde `store.js` (`AA.store`), con `localStorage` siempre dentro de
   `try/catch`. Un campo nuevo del estado se declara en `fresh()` para que las copias antiguas sigan importándose.
-- Las pruebas cargan `util.js`, `store.js`, `test.js`, `vistas.js` y otros en Node sin DOM: no toques el DOM al
+- Una clave de `localStorage` con datos de la persona se pide con `AA.cuentas.clave(base)`, que devuelve la del usuario
+  activo (`null` si nadie ha entrado). La clave original es de quien heredó el progreso anterior a los usuarios: no la
+  renombres ni la borres.
+- Las pruebas cargan `util.js`, `cuentas.js`, `store.js`, `test.js`, `vistas.js` y otros en Node sin DOM: no toques el DOM al
   cargar el fichero (solo dentro de las funciones de las vistas).
 - Cero dependencias en runtime: nada de CDN, `fetch`, analítica ni recursos externos (las fuentes están en
   `web/css/fuentes/`). `empaquetar.py` y las pruebas `f4` lo comprueban.

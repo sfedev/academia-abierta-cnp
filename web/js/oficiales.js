@@ -1,13 +1,13 @@
 /* Exámenes oficiales importados por el opositor y calibración de nivel.
 
    Los exámenes NO forman parte de la web publicada: se convierten con herramientas/importar_examen.py y se
-   importan aquí desde un fichero .json. Se guardan solo en este navegador (localStorage). */
+   importan aquí desde un fichero .json. Se guardan solo en este navegador (localStorage), en el usuario que los importa. */
 (function () {
   var AA = window.AA;
   var h = AA.h;
   var store = AA.store;
   var V = (AA.vistas = AA.vistas || {});
-  var CLAVE = "academia-abierta-oficiales-v1";
+  function clave() { return AA.cuentas.clave("academia-abierta-oficiales-v1"); }
   var FORMATO = "academia-abierta-examen-v1";
   // Notas de corte orientativas de la prueba de conocimientos (portales y academias; ver «Proceso»)
   var CORTES = { P39: 5.4, P40: 6.16, P41: 7.72, P42: 7.17, P43: 7.05 };
@@ -15,13 +15,13 @@
 
   function cargar() {
     try {
-      var o = JSON.parse(localStorage.getItem(CLAVE) || "null");
+      var o = JSON.parse(localStorage.getItem(clave()) || "null");
       if (o && o.examenes) return o;
     } catch (e) {}
     return { examenes: {} };
   }
   function guardar(o) {
-    try { localStorage.setItem(CLAVE, JSON.stringify(o)); return true; } catch (e) { return false; }
+    try { localStorage.setItem(clave(), JSON.stringify(o)); return true; } catch (e) { return false; }
   }
 
   /* Comprueba un examen importado. Devuelve una lista de errores (vacía si es válido). */

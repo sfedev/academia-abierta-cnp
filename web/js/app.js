@@ -17,7 +17,7 @@
     ["proceso", "Proceso"],
     ["progreso", "Progreso"],
   ];
-  var VALIDAS = NAV.map(function (n) { return n[0]; });
+  var VALIDAS = NAV.map(function (n) { return n[0]; }).concat(["cuenta"]); // «Mi cuenta» se abre desde la cabecera
   /* Movil: barra inferior con las cuatro secciones de estudio y un panel «Mas» con el resto. */
   var TABS = [
     ["panel", "Panel", '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>'],
@@ -27,7 +27,7 @@
   ];
   var MAS = ["novedades", "oficiales", "psicotecnicos", "fisicas", "entrevista", "proceso", "progreso"];
 
-  var host, nav, tabbar, hoja, fondoHoja, btnMas, lastRendered = null;
+  var host, nav, tabbar, hoja, fondoHoja, btnMas, btnUsuario = null, lastRendered = null;
 
   /* ---------- Tema claro / oscuro ---------- */
   var THEME_KEY = "academia-abierta-theme";
@@ -43,6 +43,9 @@
     aplicarTema(nuevo);
     try { localStorage.setItem(THEME_KEY, nuevo); } catch (e) {}
   }
+  AA.botonTema = function () {
+    return h("button", { class: "iconbtn", type: "button", "aria-label": "Cambiar entre tema claro y oscuro", title: "Claro / oscuro", onclick: alternarTema, html: svg('<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>') });
+  };
 
   /* ---------- Rutas ---------- */
   function rutaActual() {
@@ -53,6 +56,7 @@
   }
 
   function route() {
+    if (!host) return; // todavía en el selector de usuario
     var r = rutaActual();
     lastRendered = r;
     var vista;
@@ -71,6 +75,7 @@
       else if (r === "entrevista") vista = V.entrevista();
       else if (r === "proceso") vista = V.proceso();
       else if (r === "progreso") vista = V.progreso();
+      else if (r === "cuenta") vista = V.cuenta();
       else vista = V.noEncontrado();
     } catch (err) {
       console.error(err);
@@ -85,6 +90,10 @@
         else a.removeAttribute("aria-current");
       });
     });
+    if (btnUsuario) {
+      if (r === "cuenta") btnUsuario.setAttribute("aria-current", "page");
+      else btnUsuario.removeAttribute("aria-current");
+    }
     if (btnMas) {
       if (MAS.indexOf(activa) >= 0) btnMas.setAttribute("aria-current", "page");
       else btnMas.removeAttribute("aria-current");
@@ -259,11 +268,16 @@
         h("div", { class: "top-row" },
           h("a", { class: "brand", href: "#panel" }, h("b", {}, "Academia Abierta"), h("small", {}, "Policía Nacional · Escala Básica · temario 2026")),
           h("button", { class: "iconbtn", type: "button", "aria-label": "Buscar en el temario", title: "Buscar (tecla /)", onclick: abrirBuscador, html: svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>') }),
-          h("button", { class: "iconbtn", type: "button", "aria-label": "Cambiar entre tema claro y oscuro", title: "Claro / oscuro", onclick: alternarTema, html: svg('<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>') })
+          AA.botonTema()
         ),
         nav
       )
     );
+    if (AA.cuentas.activo()) {
+      btnUsuario = h("a", { class: "iconbtn iconbtn--usuario", href: "#cuenta" });
+      top.querySelector(".top-row").appendChild(btnUsuario);
+      AA.actualizarUsuario();
+    }
     host = h("div", { class: "wrap", id: "vista", tabindex: "-1" });
     var res = (AA.meta.resumen || {});
     var pie = h("footer", { class: "foot" }, h("div", { class: "wrap" },
@@ -301,7 +315,32 @@
     });
   };
 
-  montar();
-  route();
-  AA.actualizarAviso();
+  /* Inicial del usuario en la cabecera: lleva a «Mi cuenta». */
+  AA.actualizarUsuario = function () {
+    var u = AA.cuentas.activo();
+    if (!btnUsuario || !u) return;
+    btnUsuario.textContent = "";
+    btnUsuario.appendChild(AA.avatar(u));
+    btnUsuario.setAttribute("aria-label", "Mi cuenta: " + u.nombre);
+    btnUsuario.setAttribute("title", u.nombre + " · mi cuenta");
+  };
+
+  // Si en otra pestaña se cierra esta sesión o se borra el usuario, esta deja de mostrar (y de guardar) su progreso.
+  function comprobarSesion() {
+    if (host && !AA.cuentas.sesionVigente()) location.reload();
+  }
+  window.addEventListener("storage", comprobarSesion);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) comprobarSesion(); });
+
+  function arrancar() {
+    montar();
+    route();
+    AA.actualizarAviso();
+  }
+  if (AA.cuentas.disponibles() && !AA.cuentas.activo()) {
+    AA.acceso.montar(document.getElementById("app"), function () {
+      AA.store.abrir();
+      arrancar();
+    });
+  } else arrancar();
 })();

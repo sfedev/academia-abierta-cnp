@@ -1,9 +1,10 @@
-// Carga util.js, marcas.js, store.js, motivacion.js y test.js de la web en un contexto aislado (sin navegador), con reloj, azar y
+// Carga util.js, marcas.js, cuentas.js, store.js, motivacion.js y test.js de la web en un contexto aislado (sin navegador), con reloj, azar y
 // almacenamiento controlados, para poder probar su lógica.
 "use strict";
 const vm = require("node:vm");
 const fs = require("node:fs");
 const path = require("node:path");
+const { webcrypto } = require("node:crypto");
 
 const WEB = path.resolve(__dirname, "..", "..", "..", "web");
 
@@ -23,10 +24,22 @@ function crearContexto(opts) {
     localStorage: {
       getItem(k) { return Object.prototype.hasOwnProperty.call(almacen, k) ? almacen[k] : null; },
       setItem(k, v) { almacen[k] = String(v); },
+      removeItem(k) { delete almacen[k]; },
     },
     document: { body: { contains() { return false; } }, addEventListener() {}, removeEventListener() {}, createElement() { throw new Error("sin DOM"); } },
     addEventListener() {}, removeEventListener() {},
   };
+  // Sin `cuentas`, el contexto no tiene Web Crypto: la web funciona sin usuarios, con la clave de progreso original.
+  if (opts.cuentas) {
+    const sesion = opts.sesion || {}; // sessionStorage: una por pestaña
+    ctx.sessionStorage = {
+      getItem(k) { return Object.prototype.hasOwnProperty.call(sesion, k) ? sesion[k] : null; },
+      setItem(k, v) { sesion[k] = String(v); },
+      removeItem(k) { delete sesion[k]; },
+    };
+    ctx.crypto = webcrypto;
+    ctx.TextEncoder = TextEncoder;
+  }
   ctx.window = ctx;
   if (opts.meta) ctx.AA_META = opts.meta;
   if (opts.temas) ctx.AA_TEMAS = opts.temas;
@@ -46,6 +59,7 @@ function cargarWeb(opts) {
   cargarScript(c.ctx, path.join(WEB, "data", "fisicas.js"), "fisicas.js");
   cargarScript(c.ctx, path.join(WEB, "js", "util.js"), "util.js");
   cargarScript(c.ctx, path.join(WEB, "js", "marcas.js"), "marcas.js"); // como en index.html, antes de store.js
+  cargarScript(c.ctx, path.join(WEB, "js", "cuentas.js"), "cuentas.js");
   cargarScript(c.ctx, path.join(WEB, "js", "store.js"), "store.js");
   cargarScript(c.ctx, path.join(WEB, "js", "motivacion.js"), "motivacion.js"); // como en index.html, justo tras store.js
   if (opts.test || opts.oficiales) cargarScript(c.ctx, path.join(WEB, "js", "test.js"), "test.js");
